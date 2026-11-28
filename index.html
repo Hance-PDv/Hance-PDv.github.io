@@ -255,32 +255,6 @@
       background: rgba(255, 255, 255, 0.045);
     }
 
-    .star-btn {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .star-btn.voted {
-      border-color: rgba(250, 204, 21, 0.42);
-      background: rgba(250, 204, 21, 0.07);
-      cursor: default;
-    }
-
-    .star-btn.voted:hover {
-      border-color: rgba(250, 204, 21, 0.42);
-      background: rgba(250, 204, 21, 0.07);
-    }
-
-    .star-btn.star-pulse {
-      border-color: rgba(250, 204, 21, 0.65);
-      background: rgba(250, 204, 21, 0.14);
-      box-shadow: 0 0 22px rgba(250, 204, 21, 0.25);
-    }
-
-    .star-btn.star-pulse .stats-value {
-      color: #facc15;
-    }
-
     .stats-icon {
       width: 32px;
       height: 32px;
@@ -603,7 +577,7 @@
           </div>
         </div>
 
-        <button id="starVoteBtn" type="button" class="stats-pill star-btn" aria-live="polite" aria-pressed="false">
+        <a id="starsStatsPill" href="https://github.com/Hance-PDv/Nox_sound" target="_blank" rel="noopener noreferrer" class="stats-pill" aria-live="polite">
           <div class="stats-icon stars-icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z" />
@@ -612,10 +586,10 @@
           <div class="stats-text">
             <span id="repoStarsCount" class="stats-value">0</span>
             <span class="stats-label-row">
-              <span id="starVoteLabel" class="stats-label">Star</span>
+              <span class="stats-label">Stars</span>
             </span>
           </div>
-        </button>
+        </a>
       </div>
     </div>
 
@@ -694,16 +668,11 @@
 
   <script>
     const FALLBACK_URL = "https://github.com/Hance-PDv/Nox_sound/releases/latest";
-    const CACHE_KEY = "nox_sound_gh_cache_v7";
+    const CACHE_KEY = "nox_sound_gh_cache_v6";
     const CACHE_TTL_MS = 10 * 60 * 1000;
     const MIN_FETCH_GAP_MS = 3 * 60 * 1000;
     const RELEASES_URL = "https://api.github.com/repos/Hance-PDv/Nox_sound/releases?per_page=50";
-
-    const STARS_API_URL = "https://script.google.com/macros/s/AKfycbxRgWmGVCWkqxnc_mxbYI0syQIOYfBiUDagS36Xo4AxWAYNPqW_ZpEdJ8OndcmozAcfCQ/exec";
-    const STAR_KEY = "nox_sound";
-    const DEVICE_ID_STORAGE_KEY = "nox_sound_device_id_v1";
-    const VOTED_STORAGE_KEY = "nox_sound_voted_v1";
-    const STARS_CACHE_KEY = "nox_sound_stars_cache_v1";
+    const REPO_URL = "https://api.github.com/repos/Hance-PDv/Nox_sound";
 
     const $ = (id) => document.getElementById(id);
     const downloadBtn = $("downloadBtn");
@@ -711,9 +680,8 @@
     const versionMeta = $("versionMeta");
     const downloadsStatsPill = $("downloadsStatsPill");
     const totalDownloadsCountEl = $("totalDownloadsCount");
-    const starVoteBtn = $("starVoteBtn");
+    const starsStatsPill = $("starsStatsPill");
     const repoStarsCountEl = $("repoStarsCount");
-    const starVoteLabelEl = $("starVoteLabel");
     const screenshotsScroll = $("screenshotsScroll");
     const latestVersionToggle = $("latestVersionToggle");
     const latestVersionList = $("latestVersionList");
@@ -722,7 +690,6 @@
     let counterRaf = null;
     let inFlight = null;
     let hasRendered = false;
-    let starRequestInFlight = false;
 
     if (latestVersionToggle && latestVersionList) {
       latestVersionToggle.addEventListener("click", () => {
@@ -846,6 +813,10 @@
     function applyState(state, live = false) {
       if (!state) return;
       if (typeof state.totalDownloads === "number") animateDownloads(state.totalDownloads, live);
+      if (typeof state.stars === "number" && starsStatsPill && repoStarsCountEl) {
+        repoStarsCountEl.textContent = Math.max(0, Math.floor(state.stars)).toLocaleString("en-US");
+        showPill(starsStatsPill);
+      }
       if (state.latest) {
         if (downloadBtnVersion && state.latest.version) downloadBtnVersion.textContent = state.latest.version;
         if (downloadBtn && state.latest.url) {
@@ -876,13 +847,15 @@
       const age = cached && typeof cached.ts === "number" ? Date.now() - cached.ts : Infinity;
       if (!force && age < MIN_FETCH_GAP_MS) return Promise.resolve();
 
-      inFlight = fetch(RELEASES_URL)
-        .then((r) => {
+      inFlight = Promise.all([
+        fetch(RELEASES_URL).then((r) => {
           if (r.status === 403 || r.status === 429) throw new Error("rate_limited");
           if (!r.ok) throw new Error("releases_error");
           return r.json();
-        })
-        .then((releases) => {
+        }),
+        fetch(REPO_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      ])
+        .then(([releases, repo]) => {
           const valid = (Array.isArray(releases) ? releases : []).filter((r) => r && !r.draft && !r.prerelease);
           let totalDownloads = 0;
           const apkItems = [];
@@ -906,8 +879,11 @@
           apkItems.sort((a, b) => cmpVer(b.tag, a.tag));
           const latest = apkItems[0] ? { version: apkItems[0].version, url: apkItems[0].url, sizeText: apkItems[0].sizeText } : null;
           const previousVersions = apkItems.slice(1).map(({ version, url, sizeText }) => ({ version, url, sizeText }));
+          const stars = repo && typeof repo.stargazers_count === "number"
+            ? repo.stargazers_count
+            : (cached && typeof cached.stars === "number" ? cached.stars : 0);
 
-          const nextState = { totalDownloads, latest, previousVersions };
+          const nextState = { totalDownloads, stars, latest, previousVersions };
           writeCache(nextState);
           applyState(nextState, hasRendered);
           hasRendered = true;
@@ -916,135 +892,12 @@
           if (!hasRendered) {
             if (downloadBtn) downloadBtn.href = FALLBACK_URL;
             if (downloadsStatsPill) downloadsStatsPill.style.display = "none";
+            if (starsStatsPill) starsStatsPill.style.display = "none";
           }
         })
         .finally(() => { inFlight = null; });
 
       return inFlight;
-    }
-
-    function getOrCreateDeviceId() {
-      try {
-        let id = localStorage.getItem(DEVICE_ID_STORAGE_KEY);
-        if (id && id.length >= 8) return id;
-        const rand = (window.crypto && crypto.randomUUID)
-          ? crypto.randomUUID()
-          : `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
-        id = `nx_${rand}`;
-        localStorage.setItem(DEVICE_ID_STORAGE_KEY, id);
-        return id;
-      } catch (_) {
-        return `nx_fallback_${Date.now().toString(36)}`;
-      }
-    }
-
-    function getLocalVotedState() {
-      try {
-        return localStorage.getItem(VOTED_STORAGE_KEY) === "1";
-      } catch (_) {
-        return false;
-      }
-    }
-
-    function setLocalVotedState(voted) {
-      if (!voted) return;
-      try {
-        localStorage.setItem(VOTED_STORAGE_KEY, "1");
-      } catch (_) {}
-    }
-
-    function readStarsCache() {
-      try {
-        return JSON.parse(localStorage.getItem(STARS_CACHE_KEY) || "null");
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function writeStarsCache(stars, voted) {
-      try {
-        localStorage.setItem(STARS_CACHE_KEY, JSON.stringify({
-          stars: Math.max(0, Math.floor(Number(stars) || 0)),
-          voted: Boolean(voted),
-          ts: Date.now()
-        }));
-      } catch (_) {}
-    }
-
-    function renderStarUi(stars, voted, pulse = false) {
-      if (!starVoteBtn || !repoStarsCountEl) return;
-      const safeStars = Math.max(0, Math.floor(Number(stars) || 0));
-      const isVoted = Boolean(voted) || getLocalVotedState();
-      if (isVoted) setLocalVotedState(true);
-
-      repoStarsCountEl.textContent = safeStars.toLocaleString("en-US");
-      starVoteBtn.classList.toggle("voted", isVoted);
-      starVoteBtn.setAttribute("aria-pressed", String(isVoted));
-      starVoteBtn.title = isVoted ? "Starred" : "Give a star";
-      if (starVoteLabelEl) {
-        starVoteLabelEl.textContent = isVoted ? "Starred" : "Stars";
-      }
-      showPill(starVoteBtn);
-
-      if (pulse) {
-        starVoteBtn.classList.add("star-pulse");
-        setTimeout(() => starVoteBtn.classList.remove("star-pulse"), 900);
-      }
-    }
-
-    async function requestStarsApi(action) {
-      const deviceId = getOrCreateDeviceId();
-      const url = new URL(STARS_API_URL);
-      url.searchParams.set("action", action);
-      url.searchParams.set("key", STAR_KEY);
-      url.searchParams.set("device_id", deviceId);
-
-      const res = await fetch(url.toString(), { method: "GET", cache: "no-store" });
-      if (!res.ok) throw new Error("stars_http_error");
-      const data = await res.json();
-      if (!data || !data.ok) throw new Error(data && data.error ? data.error : "stars_api_error");
-      return data;
-    }
-
-    async function syncStars() {
-      const cachedStars = readStarsCache();
-      if (cachedStars && typeof cachedStars.stars === "number") {
-        renderStarUi(cachedStars.stars, cachedStars.voted, false);
-      } else {
-        renderStarUi(0, getLocalVotedState(), false);
-      }
-
-      try {
-        const data = await requestStarsApi("get");
-        writeStarsCache(data.stars, data.voted);
-        renderStarUi(data.stars, data.voted, false);
-      } catch (_) {
-        if (cachedStars && typeof cachedStars.stars === "number") {
-          renderStarUi(cachedStars.stars, cachedStars.voted, false);
-        }
-      }
-    }
-
-    if (starVoteBtn) {
-      starVoteBtn.addEventListener("click", async () => {
-        if (starRequestInFlight || getLocalVotedState() || starVoteBtn.classList.contains("voted")) {
-          return;
-        }
-        starRequestInFlight = true;
-        starVoteBtn.disabled = true;
-
-        try {
-          const data = await requestStarsApi("star");
-          writeStarsCache(data.stars, true);
-          setLocalVotedState(true);
-          renderStarUi(data.stars, true, true);
-        } catch (_) {
-          renderStarUi(Number(readStarsCache()?.stars) || 0, false, false);
-        } finally {
-          starRequestInFlight = false;
-          starVoteBtn.disabled = false;
-        }
-      });
     }
 
     const initialCache = readCache();
@@ -1056,13 +909,8 @@
     const isFresh = initialCache && typeof initialCache.ts === "number" && (Date.now() - initialCache.ts) < CACHE_TTL_MS;
     if (!isFresh) syncGitHub(false);
 
-    syncStars();
-
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) {
-        syncGitHub(false);
-        syncStars();
-      }
+      if (!document.hidden) syncGitHub(false);
     });
   </script>
 </body>
