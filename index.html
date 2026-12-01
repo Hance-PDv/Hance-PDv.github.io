@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Nox Sound - Music Player for Android</title>
 
   <meta name="application-name" content="Nox Sound" />
@@ -668,11 +671,10 @@
 
   <script>
     const FALLBACK_URL = "https://github.com/Hance-PDv/Nox_sound/releases/latest";
-    const CACHE_KEY = "nox_sound_gh_cache_v6";
-    const CACHE_TTL_MS = 10 * 60 * 1000;
-    const MIN_FETCH_GAP_MS = 3 * 60 * 1000;
-    const RELEASES_URL = "https://api.github.com/repos/Hance-PDv/Nox_sound/releases?per_page=50";
-    const REPO_URL = "https://api.github.com/repos/Hance-PDv/Nox_sound";
+    const CACHE_KEY = "nox_sound_gh_cache_v7";
+    const MIN_FETCH_GAP_MS = 10 * 1000;
+    const RELEASES_BASE_URL = "https://api.github.com/repos/Hance-PDv/Nox_sound/releases?per_page=50";
+    const REPO_BASE_URL = "https://api.github.com/repos/Hance-PDv/Nox_sound";
 
     const $ = (id) => document.getElementById(id);
     const downloadBtn = $("downloadBtn");
@@ -690,6 +692,7 @@
     let counterRaf = null;
     let inFlight = null;
     let hasRendered = false;
+    let lastFetchAt = 0;
 
     if (latestVersionToggle && latestVersionList) {
       latestVersionToggle.addEventListener("click", () => {
@@ -841,19 +844,27 @@
       catch (_) {}
     }
 
+    function bustedUrl(baseUrl) {
+      const sep = baseUrl.includes("?") ? "&" : "?";
+      return `${baseUrl}${sep}_t=${Date.now()}`;
+    }
+
     function syncGitHub(force = false) {
       if (inFlight) return inFlight;
+      const now = Date.now();
+      if (!force && (now - lastFetchAt) < MIN_FETCH_GAP_MS) return Promise.resolve();
+
+      lastFetchAt = now;
       const cached = readCache();
-      const age = cached && typeof cached.ts === "number" ? Date.now() - cached.ts : Infinity;
-      if (!force && age < MIN_FETCH_GAP_MS) return Promise.resolve();
+      const fetchOpts = { cache: "no-store" };
 
       inFlight = Promise.all([
-        fetch(RELEASES_URL).then((r) => {
+        fetch(bustedUrl(RELEASES_BASE_URL), fetchOpts).then((r) => {
           if (r.status === 403 || r.status === 429) throw new Error("rate_limited");
           if (!r.ok) throw new Error("releases_error");
           return r.json();
         }),
-        fetch(REPO_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+        fetch(bustedUrl(REPO_BASE_URL), fetchOpts).then((r) => (r.ok ? r.json() : null)).catch(() => null)
       ])
         .then(([releases, repo]) => {
           const valid = (Array.isArray(releases) ? releases : []).filter((r) => r && !r.draft && !r.prerelease);
@@ -906,11 +917,14 @@
       hasRendered = true;
     }
 
-    const isFresh = initialCache && typeof initialCache.ts === "number" && (Date.now() - initialCache.ts) < CACHE_TTL_MS;
-    if (!isFresh) syncGitHub(false);
+    syncGitHub(true);
 
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) syncGitHub(false);
+    });
+
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) syncGitHub(true);
     });
   </script>
 </body>
