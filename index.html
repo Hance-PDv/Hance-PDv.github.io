@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
@@ -14,7 +15,7 @@
   <meta name="description" content="Download Nox Sound for Android. Stream trending music online, save tracks for offline playback, view real-time synced lyrics, and enjoy a clean dark interface." />
   <meta name="keywords" content="Nox Sound, Nox Sound APK, Android Music Player, Offline Music App, Hance PDv" />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#090b10" />
+  <meta name="theme-color" content="#0c0e14" />
 
   <link rel="canonical" href="https://hance-pdv.github.io/" />
   <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/Hance-PDv/Nox_sound/refs/heads/main/Screenshot/app_icon.png" />
@@ -81,74 +82,226 @@
 
   <style>
     :root {
-      --bg-color: #090b10;
-      --text-primary: #ffffff;
-      --text-secondary: #94a3b8;
-      --accent-color: #3b82f6;
-      --accent-hover: #2563eb;
-      --card-bg: rgba(255, 255, 255, 0.03);
-      --border-color: rgba(255, 255, 255, 0.08);
+      color-scheme: dark;
+      --bg-base: #0c0e14;
+      --bg-surface: #151822;
+      --bg-surface-elevated: #1c202e;
+      --bg-surface-hover: #222738;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent-primary: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-glow: rgba(99, 102, 241, 0.35);
+      --accent-teal: #34d399;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
     }
 
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      background-color: var(--bg-base);
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--bg-color);
+      background-color: var(--bg-base);
+      background-image: 
+        radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(52, 211, 153, 0.05) 0%, transparent 45%);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       line-height: 1.6;
       margin: 0;
-      padding: 48px 16px;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(12, 14, 20, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-icon-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
     }
 
     .container {
-      max-width: 840px;
+      max-width: 960px;
       margin: 0 auto;
+      padding: 36px 20px 64px;
     }
 
-    .text-center {
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
+      padding-top: 8px;
     }
 
-    .app-icon {
-      width: 112px;
-      height: 112px;
-      border-radius: 26px;
-      margin-bottom: 14px;
-      object-fit: contain;
+    /* Phone Showcase Mockup */
+    .phone-showcase {
+      position: relative;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 24px auto;
+      padding: 10px 10px 0 10px;
+      background: linear-gradient(180deg, #1e2230 0%, #12151f 100%);
+      border-top: 2px solid var(--border-strong);
+      border-left: 2px solid var(--border-subtle);
+      border-right: 2px solid var(--border-subtle);
+      border-radius: 36px 36px 0 0;
+      box-shadow: 0 -10px 40px rgba(99, 102, 241, 0.12);
+      overflow: hidden;
+    }
+
+    .phone-notch {
+      width: 74px;
+      height: 16px;
+      background: #090b10;
+      border-radius: 999px;
+      margin: 2px auto 10px auto;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .phone-screen-wrap {
+      position: relative;
+      border-radius: 24px 24px 0 0;
+      overflow: hidden;
+      max-height: 290px;
+    }
+
+    .phone-screen-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .phone-fade-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(12, 14, 20, 0) 45%,
+        rgba(12, 14, 20, 0.85) 85%,
+        var(--bg-base) 100%
+      );
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 10px;
+    }
+
+    .hero-eyebrow svg {
+      flex-shrink: 0;
     }
 
     h1 {
-      font-size: 40px;
+      font-size: 46px;
       font-weight: 800;
-      margin: 4px 0 12px 0;
-      letter-spacing: -0.5px;
+      margin: 0 0 12px 0;
+      letter-spacing: -1px;
+      line-height: 1.12;
+      color: var(--text-primary);
     }
 
     .description {
       color: var(--text-secondary);
-      font-size: 15px;
+      font-size: 16px;
       max-width: 560px;
-      margin: 0 auto 26px auto;
-      line-height: 1.7;
+      margin: 0 auto 28px auto;
+      line-height: 1.65;
     }
 
     .description-tagline {
       display: inline-block;
-      margin-top: 2px;
+      margin-top: 6px;
       color: var(--text-primary);
       font-weight: 600;
-      letter-spacing: 0.2px;
+      font-size: 15px;
     }
 
+    /* Action Buttons */
     .hero-actions {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
+      width: 100%;
     }
 
     .download-btn {
@@ -156,35 +309,37 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      height: 52px;
-      background: var(--accent-color);
-      color: #ffffff;
-      padding: 0 26px;
-      border-radius: 14px;
+      height: 54px;
+      background-color: var(--accent-primary);
+      background-image: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: #ffffff !important;
+      padding: 0 28px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       text-decoration: none;
       font-weight: 700;
-      font-size: 15px;
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 6px 24px rgba(59, 130, 246, 0.34);
+      font-size: 15.5px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 8px 26px var(--accent-glow);
     }
 
     .download-btn:hover {
-      background: var(--accent-hover);
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(59, 130, 246, 0.46);
+      box-shadow: 0 12px 32px rgba(99, 102, 241, 0.5);
+      filter: brightness(1.06);
     }
 
     .dl-version-pill {
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(12, 14, 20, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
       font-size: 12px;
       font-weight: 700;
       padding: 3px 10px;
       border-radius: 999px;
       line-height: 1.3;
-      letter-spacing: 0.2px;
     }
 
     .dl-version-pill:empty {
@@ -195,14 +350,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 52px;
-      border-radius: 14px;
-      transition: transform 0.2s, opacity 0.2s;
+      height: 54px;
+      border-radius: 15px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .store-badge-link:hover {
       transform: translateY(-2px);
-      opacity: 0.92;
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
     .store-badge-link img {
@@ -212,32 +370,32 @@
     }
 
     .version-meta {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--text-secondary);
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
     }
 
+    /* Stats Pills */
     .stats-pill-wrap {
-      margin-top: 14px;
+      margin-top: 18px;
       display: flex;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .stats-pill {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 9px 18px;
-      border-radius: 14px;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 18px;
+      border-radius: 16px;
       opacity: 0;
       transform: translateY(10px) scale(0.98);
-      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
       text-decoration: none;
       color: inherit;
     }
@@ -248,23 +406,23 @@
     }
 
     .stats-pill.pulse {
-      border-color: rgba(59, 130, 246, 0.55);
-      background: rgba(59, 130, 246, 0.08);
-      box-shadow: 0 0 20px rgba(59, 130, 246, 0.22);
+      border-color: rgba(99, 102, 241, 0.6);
+      background: var(--bg-surface-elevated);
+      box-shadow: 0 0 22px rgba(99, 102, 241, 0.25);
     }
 
     .stats-pill:hover {
-      border-color: rgba(59, 130, 246, 0.35);
-      background: rgba(255, 255, 255, 0.045);
+      border-color: var(--border-strong);
+      background: var(--bg-surface-elevated);
     }
 
     .stats-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: rgba(59, 130, 246, 0.14);
-      border: 1px solid rgba(59, 130, 246, 0.28);
-      color: #60a5fa;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      color: #818cf8;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -273,7 +431,7 @@
 
     .stars-icon {
       background: rgba(250, 204, 21, 0.14);
-      border-color: rgba(250, 204, 21, 0.28);
+      border-color: rgba(250, 204, 21, 0.32);
       color: #facc15;
     }
 
@@ -282,21 +440,20 @@
       flex-direction: column;
       align-items: flex-start;
       text-align: left;
-      gap: 1px;
+      gap: 2px;
     }
 
     .stats-value {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.3px;
       line-height: 1.15;
-      transition: transform 0.25s ease, color 0.25s ease;
     }
 
     .stats-pill.pulse .stats-value {
-      color: #60a5fa;
+      color: #818cf8;
     }
 
     .stats-label-row {
@@ -306,17 +463,18 @@
     }
 
     .stats-label {
-      font-size: 11.5px;
-      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
       line-height: 1.2;
     }
 
     .live-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background-color: #22c55e;
-      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
       animation: livePulse 2.2s infinite;
     }
 
@@ -329,57 +487,94 @@
     hr {
       border: 0;
       height: 1px;
-      background: var(--border-color);
-      margin: 44px 0;
+      background: var(--border-subtle);
+      margin: 52px 0;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #818cf8;
+      margin-bottom: 4px;
     }
 
     h2 {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 20px;
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.4px;
+      color: var(--text-primary);
     }
 
+    /* Features Grid */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
     }
 
     .feature-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      padding: 20px;
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 22px;
+      border-radius: 18px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-surface-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.26);
+      color: #818cf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
     }
 
     .feature-card strong {
       display: block;
-      font-size: 15px;
+      font-size: 16px;
+      font-weight: 700;
       margin-bottom: 8px;
       color: var(--text-primary);
     }
 
     .feature-card p {
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 13.5px;
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
+    /* Screenshots Carousel */
     .screenshots-scroll {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       overflow-x: auto;
       overflow-y: hidden;
-      padding: 4px 2px 14px 2px;
-      margin-top: 12px;
+      padding: 6px 2px 16px 2px;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-x: contain;
       cursor: grab;
       user-select: none;
       scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.16) rgba(255, 255, 255, 0.03);
+      scrollbar-color: rgba(255, 255, 255, 0.2) var(--bg-surface);
     }
 
     .screenshots-scroll.is-dragging {
@@ -387,45 +582,50 @@
     }
 
     .screenshots-scroll::-webkit-scrollbar { height: 6px; }
-    .screenshots-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); border-radius: 999px; }
-    .screenshots-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 999px; }
-    .screenshots-scroll::-webkit-scrollbar-thumb:hover { background: rgba(59, 130, 246, 0.5); }
+    .screenshots-scroll::-webkit-scrollbar-track { background: var(--bg-surface); border-radius: 999px; }
+    .screenshots-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 999px; }
+    .screenshots-scroll::-webkit-scrollbar-thumb:hover { background: var(--accent-primary); }
 
     .screenshot-item {
-      flex: 0 0 210px;
+      flex: 0 0 215px;
       text-align: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 10px 14px 10px;
+      border-radius: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .screenshot-item:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
     }
 
     .screenshot-item img {
       width: 100%;
       height: auto;
       object-fit: contain;
-      border-radius: 16px;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      border-radius: 13px;
+      border: 1px solid var(--border-subtle);
       display: block;
       -webkit-user-drag: none;
       pointer-events: none;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .screenshot-item:hover img {
-      transform: translateY(-3px);
-      border-color: rgba(59, 130, 246, 0.35);
     }
 
     .screenshot-item b {
       display: block;
-      margin-top: 10px;
+      margin-top: 12px;
       font-size: 13.5px;
+      font-weight: 700;
       color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    /* Previous Versions Accordion */
     .versions-section {
-      margin-top: 44px;
+      margin-top: 48px;
     }
 
     .versions-toggle {
@@ -434,11 +634,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      padding: 14px 18px;
-      border-radius: 14px;
+      padding: 16px 20px;
+      border-radius: 16px;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
@@ -446,8 +646,8 @@
     }
 
     .versions-toggle:hover {
-      border-color: rgba(59, 130, 246, 0.35);
-      background: rgba(255, 255, 255, 0.045);
+      border-color: var(--border-strong);
+      background: var(--bg-surface-elevated);
     }
 
     .versions-chevron {
@@ -466,10 +666,10 @@
     .versions-list {
       display: none;
       margin-top: 12px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
       flex-direction: column;
       gap: 10px;
     }
@@ -483,10 +683,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
       flex-wrap: wrap;
     }
 
@@ -497,14 +697,14 @@
     }
 
     .version-row-tag {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .version-row-meta {
-      font-size: 12px;
-      color: var(--text-secondary);
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
     .version-row-dl {
@@ -512,12 +712,12 @@
       align-items: center;
       justify-content: center;
       height: 36px;
-      padding: 0 14px;
+      padding: 0 16px;
       border-radius: 10px;
-      background: var(--accent-color);
-      color: #ffffff;
+      background: var(--accent-primary);
+      color: #ffffff !important;
       text-decoration: none;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       transition: background 0.2s ease;
     }
@@ -528,29 +728,71 @@
 
     footer {
       text-align: center;
-      margin-top: 56px;
-      color: var(--text-secondary);
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
       font-size: 13px;
     }
 
     @media (max-width: 640px) {
-      h1 { font-size: 32px; }
-      .screenshot-item { flex: 0 0 175px; }
+      h1 { font-size: 36px; }
+      .phone-showcase { max-width: 280px; }
+      .phone-screen-wrap { max-height: 245px; }
+      .screenshot-item { flex: 0 0 185px; }
     }
   </style>
 </head>
 <body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand">
+        <img src="https://raw.githubusercontent.com/Hance-PDv/Nox_sound/refs/heads/main/Screenshot/app_icon.png" alt="Nox Sound" />
+        <span>Nox Sound</span>
+      </a>
+      <div class="nav-actions">
+        <a href="https://github.com/Hance-PDv/Nox_sound" target="_blank" rel="noopener noreferrer" class="nav-icon-btn" aria-label="GitHub Repository">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
   <div class="container">
-    <div class="text-center">
-      <img src="https://raw.githubusercontent.com/Hance-PDv/Nox_sound/refs/heads/main/Screenshot/app_icon.png" width="112" alt="Nox Sound Icon" class="app-icon" />
+    <section class="hero">
+      <div class="phone-showcase" aria-hidden="true">
+        <div class="phone-notch"></div>
+        <div class="phone-screen-wrap">
+          <img src="https://raw.githubusercontent.com/Hance-PDv/Nox_sound/refs/heads/main/Screenshot/1Nox_Sound.png" alt="Nox Sound App Preview" />
+          <div class="phone-fade-overlay"></div>
+        </div>
+      </div>
+
+      <div class="hero-eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span>NEXT-GEN ANDROID MUSIC PLAYER</span>
+      </div>
+
       <h1>Nox Sound</h1>
       <p class="description">
-        Music, crafted for a better listening experience.<br />
+        Music, crafted for a better listening experience. Stream trending tracks, save music offline, and follow synced lyrics in a sleek dark UI.<br />
         <span class="description-tagline">Listen. Discover. Enjoy.</span>
       </p>
 
       <div class="hero-actions">
         <a id="downloadBtn" href="https://github.com/Hance-PDv/Nox_sound/releases/latest" target="_self" class="download-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
           <span>Download</span>
           <span id="downloadBtnVersion" class="dl-version-pill"></span>
         </a>
@@ -565,7 +807,7 @@
       <div class="stats-pill-wrap">
         <div id="downloadsStatsPill" class="stats-pill" aria-live="polite">
           <div class="stats-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
@@ -582,7 +824,7 @@
 
         <a id="starsStatsPill" href="https://github.com/Hance-PDv/Nox_sound" target="_blank" rel="noopener noreferrer" class="stats-pill" aria-live="polite">
           <div class="stats-icon stars-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z" />
             </svg>
           </div>
@@ -594,42 +836,69 @@
           </div>
         </a>
       </div>
-    </div>
+    </section>
 
     <hr />
 
     <section>
-      <h2>Features</h2>
+      <div class="section-header">
+        <span class="section-kicker">Why Nox Sound</span>
+        <h2>Features</h2>
+      </div>
       <div class="features-grid">
         <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
           <strong>Online Streaming &amp; Discovery</strong>
           <p>Explore trending tracks and stream music smoothly online with smart search, live suggestions, and quick switching between streamed audio and offline files.</p>
         </div>
         <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
           <strong>Data-Smart Offline Downloads &amp; Cache Reuse</strong>
           <p>Save tracks for offline listening while reusing already-streamed audio and cached artwork to avoid duplicate downloads, paired with a dedicated Download Manager and stream cache controls.</p>
         </div>
         <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
           <strong>Instant Offline Playback</strong>
           <p>Play saved offline tracks immediately with zero extra data usage, even after clearing streaming cache, with multi-select batch deletion and safe back-button handling.</p>
         </div>
         <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </div>
           <strong>Background Playback &amp; Queue Control</strong>
           <p>Keep audio running reliably in the background while using other apps, with responsive playback controls, quick track skipping, and flexible queue management for uninterrupted listening.</p>
         </div>
         <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
           <strong>Real-Time Synced Lyrics</strong>
           <p>Follow every song line by line with time-synchronized lyrics that track your playback position automatically and scroll smoothly as the music plays.</p>
         </div>
         <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
           <strong>Smart Sleep Timer</strong>
           <p>Set a custom countdown timer before sleep or focus sessions so playback stops cleanly on schedule without draining battery overnight.</p>
         </div>
         <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
           <strong>Favorites &amp; Custom Playlists</strong>
           <p>Save tracks you love with a single tap and build custom playlists tailored to different moods, sessions, or artists with easy organization.</p>
         </div>
         <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
           <strong>Redesigned Dark Interface</strong>
           <p>Experience a refreshed color palette and updated layouts across Home, Discovery, Search, and Settings for clearer hierarchy, frosted glass accents, and smoother everyday navigation.</p>
         </div>
@@ -639,7 +908,10 @@
     <hr />
 
     <section>
-      <h2>Screenshots</h2>
+      <div class="section-header">
+        <span class="section-kicker">App Interface</span>
+        <h2>Screenshots</h2>
+      </div>
       <div id="screenshotsScroll" class="screenshots-scroll">
         <div class="screenshot-item"><img src="https://raw.githubusercontent.com/Hance-PDv/Nox_sound/refs/heads/main/Screenshot/1Nox_Sound.png" alt="Home" draggable="false" /><b>Home</b></div>
         <div class="screenshot-item"><img src="https://raw.githubusercontent.com/Hance-PDv/Nox_sound/refs/heads/main/Screenshot/2Nox_Sound.png" alt="Full player" draggable="false" /><b>Full player</b></div>
