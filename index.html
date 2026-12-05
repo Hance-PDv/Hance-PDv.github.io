@@ -6,13 +6,13 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Download Nox Sound for Android</title>
+  <title>Nox Sound - Music Player for Android</title>
 
   <meta name="application-name" content="Nox Sound" />
   <meta name="apple-mobile-web-app-title" content="Nox Sound" />
   <meta name="author" content="Hance PDv" />
   <meta name="description" content="Download Nox Sound for Android. Stream trending music online, save tracks for offline playback, view real-time synced lyrics, and enjoy a clean dark interface." />
-  <meta name="keywords" content="Nox Sound, Nox Sound APK, Download Nox Sound, Android Music Player, Offline Music App, Hance PDv" />
+  <meta name="keywords" content="Nox Sound, Nox Sound APK, Android Music Player, Offline Music App, Hance PDv" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#090b10" />
 
@@ -24,18 +24,18 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Nox Sound" />
-  <meta property="og:title" content="Download Nox Sound for Android" />
-  <meta property="og:description" content="Download Nox Sound for Android. Stream music online, download for offline listening, and enjoy real-time synced lyrics." />
+  <meta property="og:title" content="Nox Sound - Music Player for Android" />
+  <meta property="og:description" content="Stream music online, download for offline listening, and enjoy real-time synced lyrics on Android." />
   <meta property="og:url" content="https://hance-pdv.github.io/" />
   <meta property="og:image" content="https://raw.githubusercontent.com/Hance-PDv/Nox_sound/refs/heads/main/Screenshot/app_icon.png" />
   <meta property="og:image:alt" content="Nox Sound App Icon" />
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Download Nox Sound for Android" />
-  <meta name="twitter:description" content="Download Nox Sound for Android. Stream music online, download for offline listening, and enjoy real-time synced lyrics." />
+  <meta name="twitter:title" content="Nox Sound - Music Player for Android" />
+  <meta name="twitter:description" content="Stream music online, download for offline listening, and enjoy real-time synced lyrics on Android." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/Hance-PDv/Nox_sound/refs/heads/main/Screenshot/app_icon.png" />
 
-  <script id="appSchema" type="application/ld+json">
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -711,7 +711,7 @@
 
   <script>
     const FALLBACK_URL = "https://github.com/Hance-PDv/Nox_sound/releases/latest";
-    const CACHE_KEY = "nox_sound_gh_cache_v8";
+    const CACHE_KEY = "nox_sound_gh_cache_v7";
     const MIN_FETCH_GAP_MS = 10 * 1000;
     const RELEASES_BASE_URL = "https://api.github.com/repos/Hance-PDv/Nox_sound/releases?per_page=50";
     const REPO_BASE_URL = "https://api.github.com/repos/Hance-PDv/Nox_sound";
@@ -798,16 +798,6 @@
     const verParts = (tag) => String(tag || "").trim().replace(/^v/i, "").split("-")[0].split(".")
       .map((p) => { const n = parseInt(p.replace(/\D/g, ""), 10); return Number.isNaN(n) ? 0 : n; });
 
-    function fmtDownloads(num) {
-      const n = Math.max(0, Math.floor(Number(num) || 0));
-      if (n < 1000) return n.toLocaleString("en-US");
-      if (n < 99950) {
-        const k = Math.round(n / 100) / 10;
-        return `${k % 1 === 0 ? k.toFixed(0) : k.toFixed(1)}k`;
-      }
-      return `${Math.round(n / 1000)}k`;
-    }
-
     function cmpVer(a, b) {
       const pa = verParts(a), pb = verParts(b), len = Math.max(pa.length, pb.length);
       for (let i = 0; i < len; i++) {
@@ -815,42 +805,6 @@
         if (d !== 0) return d;
       }
       return 0;
-    }
-
-    function updateSeoVersion(versionTag) {
-      if (!versionTag) return;
-      const ver = fmtVer(versionTag);
-      const cleanVer = ver.replace(/^v/i, "");
-      const pageTitle = `Download Nox Sound ${ver} for Android`;
-      const pageDesc = `Download Nox Sound ${ver} for Android. Stream trending music online, save tracks for offline playback, view real-time synced lyrics, and enjoy a clean dark interface.`;
-
-      document.title = pageTitle;
-
-      const setMeta = (selector, val) => {
-        const el = document.querySelector(selector);
-        if (el) el.setAttribute("content", val);
-      };
-
-      setMeta('meta[name="description"]', pageDesc);
-      setMeta('meta[property="og:title"]', pageTitle);
-      setMeta('meta[property="og:description"]', pageDesc);
-      setMeta('meta[name="twitter:title"]', pageTitle);
-      setMeta('meta[name="twitter:description"]', pageDesc);
-
-      const schemaEl = document.getElementById("appSchema");
-      if (schemaEl) {
-        try {
-          const schema = JSON.parse(schemaEl.textContent);
-          if (Array.isArray(schema["@graph"])) {
-            const appNode = schema["@graph"].find((item) => item["@type"] === "SoftwareApplication");
-            if (appNode) {
-              appNode.name = `Nox Sound ${ver}`;
-              appNode.softwareVersion = cleanVer;
-            }
-          }
-          schemaEl.textContent = JSON.stringify(schema);
-        } catch (_) {}
-      }
     }
 
     function showPill(pill) {
@@ -863,7 +817,6 @@
       if (!downloadsStatsPill || !totalDownloadsCountEl) return;
       const goal = Math.max(0, Math.floor(Number(target) || 0));
       showPill(downloadsStatsPill);
-      totalDownloadsCountEl.removeAttribute("title");
       if (live && goal === displayedDownloads) return;
       if (live && goal > displayedDownloads) {
         downloadsStatsPill.classList.add("pulse");
@@ -876,21 +829,20 @@
         const p = Math.min((now - t0) / dur, 1);
         const cur = Math.round(start + diff * (1 - Math.pow(1 - p, 4)));
         displayedDownloads = cur;
-        totalDownloadsCountEl.textContent = fmtDownloads(cur);
+        totalDownloadsCountEl.textContent = cur.toLocaleString("en-US");
         if (p < 1) counterRaf = requestAnimationFrame(tick);
-        else { displayedDownloads = goal; totalDownloadsCountEl.textContent = fmtDownloads(goal); counterRaf = null; }
+        else { displayedDownloads = goal; totalDownloadsCountEl.textContent = goal.toLocaleString("en-US"); counterRaf = null; }
       };
       counterRaf = requestAnimationFrame(tick);
     }
 
     function renderPreviousVersions(list) {
       if (!latestVersionList) return;
-      const recentPrevious = Array.isArray(list) ? list.slice(0, 2) : [];
-      if (recentPrevious.length === 0) {
+      if (!Array.isArray(list) || list.length === 0) {
         latestVersionList.innerHTML = '<div class="version-row-meta">No previous versions available.</div>';
         return;
       }
-      latestVersionList.innerHTML = recentPrevious.map((v) => `
+      latestVersionList.innerHTML = list.map((v) => `
         <div class="version-row">
           <div class="version-row-info">
             <span class="version-row-tag">${v.version}</span>
@@ -909,20 +861,14 @@
         showPill(starsStatsPill);
       }
       if (state.latest) {
-        if (state.latest.version) {
-          updateSeoVersion(state.latest.version);
-          if (downloadBtnVersion) downloadBtnVersion.textContent = state.latest.version;
-        }
+        if (downloadBtnVersion && state.latest.version) downloadBtnVersion.textContent = state.latest.version;
         if (downloadBtn && state.latest.url) {
           downloadBtn.href = state.latest.url;
           downloadBtn.target = "_self";
           downloadBtn.removeAttribute("download");
         }
         if (versionMeta) {
-          const parts = ["Android APK"];
-          if (state.latest.version) parts.push(state.latest.version);
-          if (state.latest.sizeText) parts.push(state.latest.sizeText);
-          versionMeta.textContent = parts.length > 1 ? parts.join(" • ") : "Android APK • Latest Release";
+          versionMeta.textContent = state.latest.sizeText ? `Android APK • ${state.latest.sizeText}` : "Android APK • Latest Release";
         }
       }
       if (Array.isArray(state.previousVersions)) renderPreviousVersions(state.previousVersions);
@@ -983,7 +929,7 @@
 
           apkItems.sort((a, b) => cmpVer(b.tag, a.tag));
           const latest = apkItems[0] ? { version: apkItems[0].version, url: apkItems[0].url, sizeText: apkItems[0].sizeText } : null;
-          const previousVersions = apkItems.slice(1, 3).map(({ version, url, sizeText }) => ({ version, url, sizeText }));
+          const previousVersions = apkItems.slice(1).map(({ version, url, sizeText }) => ({ version, url, sizeText }));
           const stars = repo && typeof repo.stargazers_count === "number"
             ? repo.stargazers_count
             : (cached && typeof cached.stars === "number" ? cached.stars : 0);
