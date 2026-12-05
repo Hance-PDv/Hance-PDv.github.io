@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 * * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/nox-release-sync.yml"
 
 permissions:
   contents: write
@@ -112,7 +117,7 @@ jobs:
           with open("index.html", "r", encoding="utf-8") as f:
               content = f.read()
 
-          content = re.sub(r"<title>.*?</title>", f"<title>{html.escape(page_title)}</title>", content, count=1, flags=re.S)
+          content = re.sub(r"<title>.*?</title>", lambda _: f"<title>{html.escape(page_title)}</title>", content, count=1, flags=re.S)
           content = re.sub(r'(<meta name="description" content=")[^"]*(")', rf'\g<1>{html.escape(page_desc, quote=True)}\2', content, count=1)
           content = re.sub(r'(<meta property="og:title" content=")[^"]*(")', rf'\g<1>{html.escape(page_title, quote=True)}\2', content, count=1)
           content = re.sub(r'(<meta property="og:description" content=")[^"]*(")', rf'\g<1>{html.escape(page_desc, quote=True)}\2', content, count=1)
@@ -139,17 +144,17 @@ jobs:
               flags=re.S
           )
 
-          btn_html = (
-              f'<!-- BOT:DOWNLOAD_BTN_START -->\n'
-              f'        <a id="downloadBtn" href="{html.escape(latest["url"], quote=True)}" target="_self" class="download-btn">\n'
-              f'          <span>Download</span>\n'
-              f'          <span id="downloadBtnVersion" class="dl-version-pill">{html.escape(ver)}</span>\n'
-              f'        </a>\n'
-              f'        <!-- BOT:DOWNLOAD_BTN_END -->'
-          )
+          btn_html = "\n".join([
+              "<!-- BOT:DOWNLOAD_BTN_START -->",
+              f'        <a id="downloadBtn" href="{html.escape(latest["url"], quote=True)}" target="_self" class="download-btn">',
+              "          <span>Download</span>",
+              f'          <span id="downloadBtnVersion" class="dl-version-pill">{html.escape(ver)}</span>',
+              "        </a>",
+              "        <!-- BOT:DOWNLOAD_BTN_END -->"
+          ])
           content = re.sub(
               r'<!-- BOT:DOWNLOAD_BTN_START -->.*?<!-- BOT:DOWNLOAD_BTN_END -->',
-              btn_html,
+              lambda _: btn_html,
               content,
               count=1,
               flags=re.S
@@ -165,47 +170,49 @@ jobs:
           meta_html = f'<!-- BOT:VERSION_META_START --><div id="versionMeta" class="version-meta">{html.escape(meta_text)}</div><!-- BOT:VERSION_META_END -->'
           content = re.sub(
               r'<!-- BOT:VERSION_META_START -->.*?<!-- BOT:VERSION_META_END -->',
-              meta_html,
+              lambda _: meta_html,
               content,
               count=1,
               flags=re.S
           )
 
-          stats_html = f'''<!-- BOT:STATS_START -->
-        <div id="downloadsStatsPill" class="stats-pill visible" aria-live="polite">
-          <div class="stats-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-          </div>
-          <div class="stats-text">
-            <span id="totalDownloadsCount" class="stats-value" data-target="{total_downloads}">{html.escape(fmt_downloads(total_downloads))}</span>
-            <span class="stats-label-row">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span class="stats-label">Downloads</span>
-            </span>
-          </div>
-        </div>
-
-        <a id="starsStatsPill" href="https://github.com/Hance-PDv/Nox_sound" target="_blank" rel="noopener noreferrer" class="stats-pill visible" aria-live="polite">
-          <div class="stats-icon stars-icon" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z" />
-            </svg>
-          </div>
-          <div class="stats-text">
-            <span id="repoStarsCount" class="stats-value">{stars:,}</span>
-            <span class="stats-label-row">
-              <span class="stats-label">Stars</span>
-            </span>
-          </div>
-        </a>
-        <!-- BOT:STATS_END -->'''
+          stats_html = "\n".join([
+              "<!-- BOT:STATS_START -->",
+              '        <div id="downloadsStatsPill" class="stats-pill visible" aria-live="polite">',
+              '          <div class="stats-icon" aria-hidden="true">',
+              '            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">',
+              '              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />',
+              '              <polyline points="7 10 12 15 17 10" />',
+              '              <line x1="12" y1="15" x2="12" y2="3" />',
+              '            </svg>',
+              '          </div>',
+              '          <div class="stats-text">',
+              f'            <span id="totalDownloadsCount" class="stats-value" data-target="{total_downloads}">{html.escape(fmt_downloads(total_downloads))}</span>',
+              '            <span class="stats-label-row">',
+              '              <span class="live-dot" aria-hidden="true"></span>',
+              '              <span class="stats-label">Downloads</span>',
+              '            </span>',
+              '          </div>',
+              '        </div>',
+              '',
+              '        <a id="starsStatsPill" href="https://github.com/Hance-PDv/Nox_sound" target="_blank" rel="noopener noreferrer" class="stats-pill visible" aria-live="polite">',
+              '          <div class="stats-icon stars-icon" aria-hidden="true">',
+              '            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">',
+              '              <path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z" />',
+              '            </svg>',
+              '          </div>',
+              '          <div class="stats-text">',
+              f'            <span id="repoStarsCount" class="stats-value">{stars:,}</span>',
+              '            <span class="stats-label-row">',
+              '              <span class="stats-label">Stars</span>',
+              '            </span>',
+              '          </div>',
+              '        </a>',
+              '        <!-- BOT:STATS_END -->'
+          ])
           content = re.sub(
               r'<!-- BOT:STATS_START -->.*?<!-- BOT:STATS_END -->',
-              stats_html,
+              lambda _: stats_html,
               content,
               count=1,
               flags=re.S
@@ -214,15 +221,15 @@ jobs:
           if previous:
               rows = []
               for v in previous:
-                  rows.append(
-                      f'        <div class="version-row">\n'
-                      f'          <div class="version-row-info">\n'
-                      f'            <span class="version-row-tag">{html.escape(v["version"])}</span>\n'
-                      f'            <span class="version-row-meta">{html.escape(v["sizeText"] or "Android APK")}</span>\n'
-                      f'          </div>\n'
-                      f'          <a href="{html.escape(v["url"], quote=True)}" target="_self" class="version-row-dl">Download</a>\n'
-                      f'        </div>'
-                  )
+                  rows.extend([
+                      '        <div class="version-row">',
+                      '          <div class="version-row-info">',
+                      f'            <span class="version-row-tag">{html.escape(v["version"])}</span>',
+                      f'            <span class="version-row-meta">{html.escape(v["sizeText"] or "Android APK")}</span>',
+                      '          </div>',
+                      f'          <a href="{html.escape(v["url"], quote=True)}" target="_self" class="version-row-dl">Download</a>',
+                      '        </div>'
+                  ])
               prev_inner = "\n" + "\n".join(rows) + "\n      "
           else:
               prev_inner = '\n        <div class="version-row-meta">No previous versions available.</div>\n      '
@@ -230,7 +237,7 @@ jobs:
           prev_html = f'<!-- BOT:PREV_VERSIONS_START -->{prev_inner}<!-- BOT:PREV_VERSIONS_END -->'
           content = re.sub(
               r'<!-- BOT:PREV_VERSIONS_START -->.*?<!-- BOT:PREV_VERSIONS_END -->',
-              prev_html,
+              lambda _: prev_html,
               content,
               count=1,
               flags=re.S
