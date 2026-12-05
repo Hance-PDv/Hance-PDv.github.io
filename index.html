@@ -711,7 +711,7 @@
 
   <script>
     const FALLBACK_URL = "https://github.com/Hance-PDv/Nox_sound/releases/latest";
-    const CACHE_KEY = "nox_sound_gh_cache_v7";
+    const CACHE_KEY = "nox_sound_gh_cache_v8";
     const MIN_FETCH_GAP_MS = 10 * 1000;
     const RELEASES_BASE_URL = "https://api.github.com/repos/Hance-PDv/Nox_sound/releases?per_page=50";
     const REPO_BASE_URL = "https://api.github.com/repos/Hance-PDv/Nox_sound";
@@ -798,6 +798,16 @@
     const verParts = (tag) => String(tag || "").trim().replace(/^v/i, "").split("-")[0].split(".")
       .map((p) => { const n = parseInt(p.replace(/\D/g, ""), 10); return Number.isNaN(n) ? 0 : n; });
 
+    function fmtDownloads(num) {
+      const n = Math.max(0, Math.floor(Number(num) || 0));
+      if (n < 1000) return n.toLocaleString("en-US");
+      if (n < 100000) {
+        const k = Math.floor(n / 100) / 10;
+        return `${k % 1 === 0 ? k.toFixed(0) : k.toFixed(1)}k`;
+      }
+      return `${Math.floor(n / 1000)}k`;
+    }
+
     function cmpVer(a, b) {
       const pa = verParts(a), pb = verParts(b), len = Math.max(pa.length, pb.length);
       for (let i = 0; i < len; i++) {
@@ -817,6 +827,7 @@
       if (!downloadsStatsPill || !totalDownloadsCountEl) return;
       const goal = Math.max(0, Math.floor(Number(target) || 0));
       showPill(downloadsStatsPill);
+      totalDownloadsCountEl.removeAttribute("title");
       if (live && goal === displayedDownloads) return;
       if (live && goal > displayedDownloads) {
         downloadsStatsPill.classList.add("pulse");
@@ -829,20 +840,21 @@
         const p = Math.min((now - t0) / dur, 1);
         const cur = Math.round(start + diff * (1 - Math.pow(1 - p, 4)));
         displayedDownloads = cur;
-        totalDownloadsCountEl.textContent = cur.toLocaleString("en-US");
+        totalDownloadsCountEl.textContent = fmtDownloads(cur);
         if (p < 1) counterRaf = requestAnimationFrame(tick);
-        else { displayedDownloads = goal; totalDownloadsCountEl.textContent = goal.toLocaleString("en-US"); counterRaf = null; }
+        else { displayedDownloads = goal; totalDownloadsCountEl.textContent = fmtDownloads(goal); counterRaf = null; }
       };
       counterRaf = requestAnimationFrame(tick);
     }
 
     function renderPreviousVersions(list) {
       if (!latestVersionList) return;
-      if (!Array.isArray(list) || list.length === 0) {
+      const recentPrevious = Array.isArray(list) ? list.slice(0, 2) : [];
+      if (recentPrevious.length === 0) {
         latestVersionList.innerHTML = '<div class="version-row-meta">No previous versions available.</div>';
         return;
       }
-      latestVersionList.innerHTML = list.map((v) => `
+      latestVersionList.innerHTML = recentPrevious.map((v) => `
         <div class="version-row">
           <div class="version-row-info">
             <span class="version-row-tag">${v.version}</span>
@@ -929,7 +941,7 @@
 
           apkItems.sort((a, b) => cmpVer(b.tag, a.tag));
           const latest = apkItems[0] ? { version: apkItems[0].version, url: apkItems[0].url, sizeText: apkItems[0].sizeText } : null;
-          const previousVersions = apkItems.slice(1).map(({ version, url, sizeText }) => ({ version, url, sizeText }));
+          const previousVersions = apkItems.slice(1, 3).map(({ version, url, sizeText }) => ({ version, url, sizeText }));
           const stars = repo && typeof repo.stargazers_count === "number"
             ? repo.stargazers_count
             : (cached && typeof cached.stars === "number" ? cached.stars : 0);
