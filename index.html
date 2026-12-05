@@ -801,11 +801,11 @@
     function fmtDownloads(num) {
       const n = Math.max(0, Math.floor(Number(num) || 0));
       if (n < 1000) return n.toLocaleString("en-US");
-      if (n < 100000) {
-        const k = Math.floor(n / 100) / 10;
+      if (n < 99950) {
+        const k = Math.round(n / 100) / 10;
         return `${k % 1 === 0 ? k.toFixed(0) : k.toFixed(1)}k`;
       }
-      return `${Math.floor(n / 1000)}k`;
+      return `${Math.round(n / 1000)}k`;
     }
 
     function cmpVer(a, b) {
